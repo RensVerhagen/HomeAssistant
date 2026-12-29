@@ -2,30 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Home Assistant Version
-
-Currently running **2025.12.1** (tracked in `.HA_VERSION`).
-
-## Configuration Architecture
-
-Configuration is split across multiple files included from `configuration.yaml`:
-
-- `automations.yaml` — All UI-managed automations (52 automations, ~1600 lines)
-- `config_files/backend_automations.yaml` — Backend automations (alarm logic, presence-based arming)
-- `config_files/sensor.yaml` — Template sensors (appliance status, door timestamps)
-- `config_files/groups.yaml` — Person groups (family: Rens + Nathasja, guests: Indy + Jamie)
-- `config_files/cameras.yaml` — FFmpeg RTSP camera streams
-- `config_files/alarm_control_panel.yaml` — Manual alarm panel config
-- `config_files/customize.yaml` — Entity customizations
-- `integrations/google_assistant.yaml` — Google Assistant exposed entities
-- `integrations/notify.yaml` — Notification services (mobile apps + Telegram)
-- `integrations/alert.yaml` — Persistent alert definitions
-- `integrations/utility_meter.yaml` — Energy/gas tracking (daily + monthly)
-- `integrations/sonoff.yaml` — Sonoff LAN config
-- `scripts.yaml` — Script definitions
-- `scenes.yaml` — Scene definitions
-
 ## Custom Integrations (via HACS in `custom_components/`)
+
+Installed on the Home Assistant host only; `custom_components/` is not in this repo.
 
 - **Sonoff (SonoffLAN)** — Local control of Sonoff/eWeLink devices
 - **Eufy Security** — Cameras and doorbell
@@ -62,7 +41,7 @@ All sensitive values are stored in `secrets.yaml` (git-ignored). Reference them 
 
 ## Deploying Changes
 
-Changes take effect after reloading the relevant HA component (Automations, Scripts, etc.) or doing a full HA restart. There is no local test runner — validation is done by HA itself on reload.
+The Home Assistant NUC pulls `main` in `reset` mode, so don't edit tracked files on the host (see `docs/home-assistant-git-pull.md`). CI runs `check_config` on PRs. After a deploy, reload the relevant HA component or restart HA.
 
 ## Python Scripts
 
@@ -70,6 +49,6 @@ Changes take effect after reloading the relevant HA component (Automations, Scri
 
 ## Git Workflow
 
-- Branch: `master` (main branch, also used for PRs)
+- Production branch: `main`. Work on `feature/<short-description>`, open a PR into `main`, wait for the **Home Assistant configuration** check, then squash-merge.
 - Remote: `https://github.com/RensVerhagen/HomeAssistant`
 - The `.gitignore` uses a whitelist approach — only explicitly allowed file types are tracked
