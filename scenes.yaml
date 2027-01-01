@@ -12,17 +12,17 @@
     light.tuin_grondspots_links:
       color_mode: color_temp
       brightness_pct: 70
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
     light.tuin_grondspots_rechts:
       color_mode: color_temp
       brightness_pct: 70
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
     light.voordeur:
       color_mode: color_temp
       brightness_pct: 70
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
     switch.sonoff_light_terras:
       state: 'on'
@@ -39,12 +39,12 @@
     light.tuin_grondspots_links:
       color_mode: color_temp
       brightness_pct: 100
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
     light.tuin_grondspots_rechts:
       color_mode: color_temp
       brightness_pct: 100
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
     switch.sonoff_light_terras:
       state: 'on'
@@ -61,12 +61,12 @@
     light.tuin_grondspots_links:
       color_mode: color_temp
       brightness_pct: 1
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
     light.tuin_grondspots_rechts:
       color_mode: color_temp
       brightness_pct: 1
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
     switch.sonoff_light_terras:
       state: 'off'
@@ -77,7 +77,7 @@
     light.voordeur_2:
       color_mode: color_temp
       brightness_pct: 25
-      color_temp: 375
+      color_temp_kelvin: 2667
       state: 'on'
   icon: mdi:weather-night
 - id: '1704786096579'

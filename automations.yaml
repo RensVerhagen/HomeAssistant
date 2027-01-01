@@ -91,7 +91,7 @@
           uri: lovelace/security
   - service: media_player.play_media
     data:
-      media_content_id: https://home.rensverhagen.nl/local/AlarmPending60.mp3
+      media_content_id: !secret automation_stream_url_1
       media_content_type: audio/mp3
     entity_id: media_player.google_home
   - service: script.show_alarm_panel
@@ -121,7 +121,7 @@
   - service: media_player.play_media
     entity_id: media_player.google_home
     data:
-      media_content_id: https://home.rensverhagen.nl/local/Alarm.mp3
+      media_content_id: !secret automation_stream_url_2
       media_content_type: audio/mp3
   mode: single
 - id: '1607601953191'
@@ -501,7 +501,7 @@
       button_on_single:
       - service: light.turn_on
         data:
-          color_temp: 350
+          color_temp_kelvin: 2857
         target:
           entity_id: light.woonkamer
 - id: '1661973733840'
@@ -638,7 +638,7 @@
       sequence:
       - data:
           brightness_pct: 100
-          color_temp: 365
+          color_temp_kelvin: 2740
         target:
           entity_id: light.overkapping_lampen
         action: light.turn_on
@@ -668,7 +668,7 @@
       - data:
           brightness_pct: 1
           transition: 5
-          color_temp: 365
+          color_temp_kelvin: 2740
         target:
           entity_id: light.overkapping_lampen
         action: light.turn_on
@@ -946,7 +946,8 @@
         action: switch.turn_on
       - data:
           message: Sproeiers staan aan
-        action: notify.rens_telegram
+          entity_id: !secret telegram_notify_personal
+        action: notify.send_message
     - conditions:
       - condition: or
         conditions:
@@ -968,7 +969,8 @@
       - metadata: {}
         data:
           message: Sproeiers staan uit
-        action: notify.rens_telegram
+          entity_id: !secret telegram_notify_personal
+        action: notify.send_message
   mode: single
 - id: '1689110580445'
   alias: Lights - Eetkamer (on/off)
@@ -1126,13 +1128,11 @@
       minutes: 0
       seconds: 2
       milliseconds: 0
-  - service: notify.ha_thuis_group
+  - action: telegram_bot.send_photo
     data:
-      data:
-        photo:
-        - file: /media/cameras/voordeur_snapshot.jpg
-          caption: Voordeur
-      message: Notification
+      entity_id: !secret telegram_notify_household
+      file: /media/cameras/voordeur_snapshot.jpg
+      caption: Voordeur
   - delay:
       hours: 0
       minutes: 0
@@ -1497,7 +1497,7 @@
     - POST
     - GET
     local_only: true
-    webhook_id: jukebox-notify-of-queued-song-J57yI9fxbxbmzqt7qynml0qJ
+    webhook_id: !secret automation_webhook_id
   conditions: []
   actions:
   - action: input_boolean.turn_on
@@ -1574,14 +1574,11 @@
       minutes: 0
       seconds: 5
       milliseconds: 0
-  - action: notify.ha_thuis_group
-    metadata: {}
+  - action: telegram_bot.send_photo
     data:
-      message: Notification
-      data:
-        photo:
-        - file: /media/cameras/mower_snapshot.jpg
-          caption: De grasmaaier start over 15 minuten
+      entity_id: !secret telegram_notify_household
+      file: /media/cameras/mower_snapshot.jpg
+      caption: De grasmaaier start over 15 minuten
   mode: single
 - id: '1765828847047'
   alias: Lights - Overkapping (purpose beta)

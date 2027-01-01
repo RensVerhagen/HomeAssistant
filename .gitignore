@@ -17,8 +17,6 @@
 !.gitignore
 !.travis.yml
 !GoogleAssistant-key_dummy.json
-# 2020-05-02 - Editing on PROD, Committing directly to Master therefore these files can be included from now on
-!harmony_*.conf
 !.HA_VERSION
 
 # Ignore the following folders.

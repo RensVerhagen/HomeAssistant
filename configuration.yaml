@@ -10,8 +10,6 @@ homeassistant:
      - 127.0.0.1
      - !secret router_ip_range
 
-  allowlist_external_dirs:
-    - "/media/cameras"
 
 ### Include dependent configuration files ###
 automation: !include automations.yaml
@@ -20,6 +18,7 @@ script: !include scripts.yaml
 scene: !include scenes.yaml
 group: !include config_files/groups.yaml
 sensor: !include config_files/sensor.yaml
+template: !include config_files/templates.yaml
 alarm_control_panel: !include config_files/alarm_control_panel.yaml
 camera: !include config_files/cameras.yaml
 
@@ -39,12 +38,8 @@ logger:
   #  homeassistant.components.webhook: debug
 
 ### Http access setup ###
-http:
-  server_port: !secret hassio_server_port
-  ip_ban_enabled: true
-  login_attempts_threshold: 15
 
-### Enables default configuration options ### https://www.home-assistant.io/integrations/default_config/ 
+### Enables default configuration options ### https://www.home-assistant.io/integrations/default_config/
 default_config:
 
 # Discover some devices automatically
@@ -65,8 +60,8 @@ tts:
 ffmpeg:
 
 shell_command:
-   create_jukebox_token: python3 /config/python_scripts/manage_token.py 
-   delete_jukebox_token: python3 /config/python_scripts/manage_token.py delete //revokes they key and deletes the key file from config/www
+   create_jukebox_token: !secret create_jukebox_token_command
+   delete_jukebox_token: !secret delete_jukebox_token_command
 
 ### Hass.io Database ###
 # Recorder, controlling where the Logs / Activites are stored
