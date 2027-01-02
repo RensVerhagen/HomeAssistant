@@ -1,0 +1,182 @@
+- sensor:
+      ## Explain: use of the Value templates below
+      ## Example: {{ as_timestamp(states.binary_sensor.<sensor_name>.last_changed) | timestamp_custom('%d-%m %H:%M', True) }}
+      ## as_timestamp -> Convert datetime to Time
+      ## timestamp_custom (format, localtime)
+      ##    format -> see: https://docs.python.org/3/library/time.html#time.strftime
+      ##    localtime -> True/False
+      ## Wasmachine ##
+    - default_entity_id: sensor.wasmachine_state
+      name: Wasmachine status
+      availability: "{{ has_value('binary_sensor.samsung_washer_da_wm_tp2_20_common_power') }}"
+      state: >-
+        {% if is_state('binary_sensor.samsung_washer_da_wm_tp2_20_common_power', 'on') %}
+          {% set progress = states('sensor.samsung_washer_da_wm_tp2_20_common_progress') %}
+          {% set finish = as_timestamp(states('sensor.samsung_washer_da_wm_tp2_20_common_estimated_finish'), none) %}
+          {{ progress if progress not in ['unknown', 'unavailable'] else states('sensor.samsung_washer_da_wm_tp2_20_common_machine_state') }}{% if is_state('binary_sensor.samsung_washer_da_wm_tp2_20_common_running', 'on') and finish is not none %} gereed om: {{ finish | timestamp_custom('%H:%M', True) }}{% endif %}
+        {% else %}
+          off
+        {% endif %}
+      icon: >-
+        {{ 'mdi:washing-machine' if is_state('binary_sensor.samsung_washer_da_wm_tp2_20_common_power', 'on') else 'mdi:washing-machine-off' }}
+      ## Vaatwasser ##
+    - default_entity_id: sensor.vaatwasser_state
+      name: Vaatwasser status
+      state: >-
+        {% if is_state('switch.vaatwasser_power', 'on') %}
+          {{states.sensor.vaatwasser_operation_state.state}} resterende tijd: {{ as_timestamp(states.sensor.vaatwasser_remaining_program_time.state) | timestamp_custom('%H:%M', True) }}
+        {% else %}
+          {{states.switch.vaatwasser_power.state}}
+        {% endif %}
+      icon: >-
+        {% if is_state('sensor.vaatwasser_operation_state', 'run') %}
+          mdi:dishwasher
+        {% elif is_state('switch.vaatwasser_power', 'on') %}
+          mdi:dishwasher-alert
+        {% else %}
+          mdi:dishwasher-off
+        {% endif %}
+      ## Voordeur ##
+    - default_entity_id: sensor.voordeur_last_open
+      name: >-
+        {% if is_state('binary_sensor.voordeur', 'on') %}
+          Voordeur open sinds
+        {% else %}
+          Voordeur laatst open
+        {% endif %}
+      # Checks if last changed date is today, if so only show time, else show date + time
+      state: >-
+        {% if (as_timestamp(states.binary_sensor.voordeur.last_changed) | timestamp_custom('%Y-%m-%d', True)) == (states('sensor.date'))  %}
+          {{ as_timestamp(states.binary_sensor.voordeur.last_changed) | timestamp_custom('%H:%M', True) }}
+        {% else %}
+          {{ as_timestamp(states.binary_sensor.voordeur.last_changed) | timestamp_custom('%d-%m %H:%M', True) }}
+        {% endif %}
+      icon: >-
+        {% if is_state('binary_sensor.voordeur', 'on') %}
+          mdi:door-open
+        {% else %}
+          mdi:door-closed
+        {% endif %}
+      ## Achterdeur ##
+    - default_entity_id: sensor.achterdeur_last_open
+      name: >-
+        {% if is_state('binary_sensor.achterdeur', 'on') %}
+          Achterdeur open sinds
+        {% else %}
+          Achterdeur laatst open
+        {% endif %}
+      # Checks if last changed date is today, if so only show time, else show date + time
+      state: >-
+        {% if (as_timestamp(states.binary_sensor.achterdeur.last_changed) | timestamp_custom('%Y-%m-%d', True)) == (states('sensor.date'))  %}
+          {{ as_timestamp(states.binary_sensor.achterdeur.last_changed) | timestamp_custom('%H:%M', True) }}
+        {% else %}
+          {{ as_timestamp(states.binary_sensor.achterdeur.last_changed) | timestamp_custom('%d-%m %H:%M', True) }}
+        {% endif %}
+      icon: >-
+        {% if is_state('binary_sensor.achterdeur', 'on') %}
+          mdi:door-open
+        {% else %}
+          mdi:door-closed
+        {% endif %}
+      ## Schuur Voordeur ##
+    - default_entity_id: sensor.schuur_voordeur_last_open
+      name: >-
+        {% if is_state('binary_sensor.schuur_voordeur', 'on') %}
+          Schuur Voordeur open sinds
+        {% else %}
+          Schuur Voordeur laatst open
+        {% endif %}
+      # Checks if last changed date is today, if so only show time, else show date + time
+      state: >-
+        {% if (as_timestamp(states.binary_sensor.schuur_voordeur.last_changed) | timestamp_custom('%Y-%m-%d', True)) == (states('sensor.date'))  %}
+          {{ as_timestamp(states.binary_sensor.schuur_voordeur.last_changed) | timestamp_custom('%H:%M', True) }}
+        {% else %}
+          {{ as_timestamp(states.binary_sensor.schuur_voordeur.last_changed) | timestamp_custom('%d-%m %H:%M', True) }}
+        {% endif %}
+      icon: >-
+        {% if is_state('binary_sensor.schuur_voordeur', 'on') %}
+          mdi:door-open
+        {% else %}
+          mdi:door-closed
+        {% endif %}
+      ## Schuur Achterdeur ##
+    - default_entity_id: sensor.schuur_achterdeur_last_open
+      name: >-
+        {% if is_state('binary_sensor.schuur_achterdeur', 'on') %}
+          Schuur Achterdeur open sinds
+        {% else %}
+          Schuur Achterdeur laatst open
+        {% endif %}
+      # Checks if last changed date is today, if so only show time, else show date + time
+      state: >-
+        {% if (as_timestamp(states.binary_sensor.schuur_achterdeur.last_changed) | timestamp_custom('%Y-%m-%d', True)) == (states('sensor.date'))  %}
+          {{ as_timestamp(states.binary_sensor.schuur_achterdeur.last_changed) | timestamp_custom('%H:%M', True) }}
+        {% else %}
+          {{ as_timestamp(states.binary_sensor.schuur_achterdeur.last_changed) | timestamp_custom('%d-%m %H:%M', True) }}
+        {% endif %}
+      icon: >-
+        {% if is_state('binary_sensor.schuur_achterdeur', 'on') %}
+          mdi:door-open
+        {% else %}
+          mdi:door-closed
+        {% endif %}
+      ## Woonkamer ##
+    - default_entity_id: sensor.woonkamer_last_presence
+      name: >-
+        {% if is_state('binary_sensor.woonkamer_presence', 'on') %}
+          Woonkamer
+        {% else %}
+          Woonkamer laatst aanwezig
+        {% endif %}
+      state: >-
+        {% if is_state('binary_sensor.woonkamer_presence', 'on') %}
+          Gedetecteerd
+        {% else %}
+          {{states.binary_sensor.woonkamer_presence.last_changed.strftime('%H:%M')}}
+        {% endif %}
+      icon: >-
+        {% if is_state('binary_sensor.woonkamer_presence', 'on') %}
+          mdi:motion-sensor
+        {% else %}
+          mdi:account-off
+        {% endif %}
+      ## Eetkamer ##
+    - default_entity_id: sensor.eetkamer_last_presence
+      name: >-
+        {% if is_state('binary_sensor.eetkamer_presence', 'on') %}
+          Eetkamer
+        {% else %}
+          Eetkamer laatst aanwezig
+        {% endif %}
+      state: >-
+        {% if is_state('binary_sensor.eetkamer_presence', 'on') %}
+          Gedetecteerd
+        {% else %}
+          {{states.binary_sensor.eetkamer_presence.last_changed.strftime('%H:%M')}}
+        {% endif %}
+      icon: >-
+        {% if is_state('binary_sensor.eetkamer_presence', 'on') %}
+          mdi:motion-sensor
+        {% else %}
+          mdi:account-off
+        {% endif %}
+      ## Keuken ##
+    - default_entity_id: sensor.keuken_last_presence
+      name: >-
+        {% if is_state('binary_sensor.keuken_presence', 'on') %}
+          keuken
+        {% else %}
+          keuken laatst aanwezig
+        {% endif %}
+      state: >-
+        {% if is_state('binary_sensor.keuken_presence', 'on') %}
+          Gedetecteerd
+        {% else %}
+          {{states.binary_sensor.keuken_presence.last_changed.strftime('%H:%M')}}
+        {% endif %}
+      icon: >-
+        {% if is_state('binary_sensor.keuken_presence', 'on') %}
+          mdi:motion-sensor
+        {% else %}
+          mdi:account-off
+        {% endif %}
