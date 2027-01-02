@@ -41,6 +41,12 @@ jobs:
         with:
           python-version: '3.14'
 
+      - name: Create Home Assistant virtual environment
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/home-assistant-venv"
+          echo "$RUNNER_TEMP/home-assistant-venv/bin" >> "$GITHUB_PATH"
+
       - name: Install the pinned Home Assistant version
         shell: bash
         run: |
